@@ -7,7 +7,14 @@
   <script>
   !function(){var i="analytics",analytics=window[i]=window[i]||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","screen","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware","register"];analytics.factory=function(e){return function(){if(window[i].initialized)return window[i][e].apply(window[i],arguments);var n=Array.prototype.slice.call(arguments);if(["track","screen","alias","group","page","identify"].indexOf(e)>-1){var c=document.querySelector("link[rel='canonical']");n.push({__t:"bpc",c:c&&c.getAttribute("href")||void 0,p:location.pathname,u:location.href,s:location.search,t:document.title,r:document.referrer})}n.unshift(e);analytics.push(n);return analytics}};for(var n=0;n<analytics.methods.length;n++){var key=analytics.methods[n];analytics[key]=analytics.factory(key)}analytics.load=function(key,n){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.setAttribute("data-global-segment-analytics-key",i);t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r);analytics._loadOptions=n};analytics._writeKey="QJ2qV6M0u2GhPbEyFTpZY8fIVuJZReeb";;analytics.SNIPPET_VERSION="5.2.0";
   analytics.load("QJ2qV6M0u2GhPbEyFTpZY8fIVuJZReeb");
-  analytics.page();
+  // analytics.page();
+  // analytics.identify('pse_demo_user',{
+  //   "firstName":"Joe",
+  //   "lastname":"Doe",
+  //   "phone":"+12173758038",
+  //   "email":"joe.doe@example.com"
+  // });
+  console.log("Loaded")
   }}();
 </script>
   <style>
@@ -81,7 +88,6 @@
         </div>
         <h1>Hot pizza. Delivered fast.</h1>
         <p class="lead">Choose from our classic and signature pizzas, sides and desserts. Built for sharing — or not.</p>
-        <a class="order-btn" href="#order">Start your order</a>
 
         <div class="card-menu" aria-hidden="false">
           <div class="menu-item">
@@ -114,7 +120,7 @@
           <div class="line"><div class="small">Delivery fee</div><div class="price">$2.50</div></div>
           <hr/>
           <div class="line" style="font-size:18px"><div style="font-weight:900">Total</div><div class="price">$12.49</div></div>
-          <a class="order-btn" href="#checkout" style="margin-top:10px;display:block;text-align:center">Checkout</a>
+          <a class="order-btn" href="#pay" style="margin-top:10px;display:block;text-align:center">Pay</a>
         </div>
       </aside>
     </section>
@@ -196,16 +202,20 @@ startOrderBtn.addEventListener('click', (e) => {
 e.preventDefault();
 console.log('Start Order clicked');
 alert('Starting your order (demo). Scrolls to ordering section or opens modal.');
+  // analytics.track("Checkout Started",{
+  //   "orderId":"order_123456",
+  //   "total":"12.49"
+  // });
 });
 }
 
 
-// Checkout button
-const checkoutBtn = document.querySelector('a.order-btn[href="#checkout"]');
-if (checkoutBtn) {
-checkoutBtn.addEventListener('click', (e) => {
+// Pay button
+const payBtn = document.querySelector('a.order-btn[href="#pay"]');
+if (payBtn) {
+payBtn.addEventListener('click', (e) => {
 e.preventDefault();
-console.log('Checkout clicked');
+console.log('Pay clicked');
 alert('Proceeding to checkout (demo). Replace with real checkout flow.');
 });
 }
